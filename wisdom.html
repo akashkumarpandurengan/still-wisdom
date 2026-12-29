@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A moment of wisdom · Still Wisdom</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f1e8;
+      color: #30372f;
+      font-family: Georgia, serif;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+      text-align: center;
+    }
+
+    .back {
+      display: inline-block;
+      color: #606b58;
+      text-underline-offset: 5px;
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #666b60;
+    }
+
+    .portrait {
+      display: block;
+      width: 160px;
+      height: 190px;
+      margin: 32px auto 24px;
+      object-fit: cover;
+      border-radius: 80px 80px 8px 8px;
+      filter: grayscale(100%);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: normal;
+    }
+
+    blockquote {
+      margin: 32px 0 20px;
+      font-size: clamp(24px, 5vw, 32px);
+      line-height: 1.6;
+    }
+
+    .source {
+      color: #666b60;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .reflection {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid #d5d5c9;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: normal;
+    }
+
+    .reflection p {
+      font-size: 19px;
+      line-height: 1.9;
+    }
+
+    .note {
+      color: #666b60;
+      font-size: 13px;
+      margin-top: 24px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #606b58;
+      outline-offset: 5px;
+    }
+    #music-toggle {
+  margin-top: 16px;
+  padding: 10px 18px;
+  border: 1px solid #a6ad9d;
+  border-radius: 24px;
+  background: transparent;
+  color: #606b58;
+  font: inherit;
+  cursor: pointer;
+}
+
+#music-toggle:hover {
+  background: #e5e8dd;
+}
+
+#music-toggle:focus-visible {
+  outline: 3px solid #606b58;
+  outline-offset: 4px;
+}
+
+#music-status {
+  font-size: 14px;
+  color: #666b60;
+}
+  </style>
+</head>
+
+<body>
+  <main>
+    <a class="back" href="index.html">← Return to stillness</a>
+
+    <p class="brand">Still Wisdom</p>
+<audio id="music" loop preload="none">
+  <source src="audio/still-wisdom.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-toggle" type="button" aria-pressed="false">
+  Play gentle music
+</button>
+
+<p id="music-status" aria-live="polite"></p>
+    <img id="portrait" class="portrait" alt="" hidden>
+
+    <h1 id="name"></h1>
+
+    <blockquote id="quote"></blockquote>
+    <p id="source" class="source"></p>
+
+    <section class="reflection">
+      <h2>A reflection for today</h2>
+      <p id="reflection"></p>
+      <p class="note">
+        Modern commentary from Still Wisdom.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const wisdom = {
+      marcus: {
+        name: "Marcus Aurelius",
+        image: "images/marcus.jpg",
+        quote:
+          "If it is not right, do not do it: if it is not true, do not say it.",
+        source:
+          "Meditations 12.17 · George Long translation",
+        reflection:
+          "Before your next decision, pause. Choose an action you believe is right and words you know are honest."
+      },
+
+      seneca: {
+        name: "Seneca",
+        image: "images/seneca.jpg",
+        quote:
+          "We suffer more often in imagination than in reality.",
+        source:
+          "Moral Letters 13.4 · Richard M. Gummere translation",
+        reflection:
+          "When worry appears, separate what has actually happened from what you fear might happen. What needs your attention today?"
+      }
+    };
+
+    const parameters = new URLSearchParams(window.location.search);
+    const voice = parameters.get("voice");
+
+    const passage = Object.hasOwn(wisdom, voice)
+      ? wisdom[voice]
+      : wisdom.marcus;
+
+    document.title = passage.name + " · Still Wisdom";
+
+    document.getElementById("name").textContent = passage.name;
+    document.getElementById("quote").textContent = passage.quote;
+    document.getElementById("source").textContent = passage.source;
+    document.getElementById("reflection").textContent =
+      passage.reflection;
+
+    const portrait = document.getElementById("portrait");
+
+    portrait.onload = function () {
+      portrait.hidden = false;
+      portrait.style.display = "block";
+    };
+
+    portrait.onerror = function () {
+      portrait.hidden = true;
+      portrait.style.display = "none";
+    };
+
+    portrait.style.display = "none";
+    portrait.alt = "Portrait of " + passage.name;
+    portrait.src = passage.image;
+    const music = document.getElementById("music");
+const musicButton = document.getElementById("music-toggle");
+const musicStatus = document.getElementById("music-status");
+
+music.volume = 0.6;
+
+musicButton.addEventListener("click", async function () {
+  musicStatus.textContent = "";
+
+  if (music.paused) {
+    try {
+      await music.play();
+    } catch {
+      musicStatus.textContent =
+        "Music could not play. Check that the MP3 is in your audio folder.";
+    }
+  } else {
+    music.pause();
+  }
+});
+
+music.addEventListener("play", function () {
+  musicButton.textContent = "Pause gentle music";
+  musicButton.setAttribute("aria-pressed", "true");
+});
+
+music.addEventListener("pause", function () {
+  musicButton.textContent = "Play gentle music";
+  musicButton.setAttribute("aria-pressed", "false");
+});
+  </script>
+</body>
+</html>

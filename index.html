@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Still Wisdom</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    /* Base */
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      background-color: #252e29;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #fff4dc;
+      font-family: Georgia, serif;
+    }
+
+    body[data-view="home"] {
+      background-color: #302e23;
+      background-image:
+        linear-gradient(
+          rgba(16, 23, 21, 0.45),
+          rgba(16, 23, 21, 0.65)
+        ),
+        url("images/home-background.jpg");
+    }
+
+    body[data-view="wisdom"] {
+      background-color: #343c39;
+      background-position: center top;
+      background-image:
+        linear-gradient(
+          rgba(16, 23, 21, 0.35),
+          rgba(16, 23, 21, 0.55)
+        ),
+        url("images/athena-background.jpg");
+    }
+
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      max-width: 760px;
+      margin: auto;
+      padding: 40px 24px;
+      display: grid;
+      align-items: center;
+      text-align: center;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: 36px 28px;
+      border: 1px solid rgba(214, 187, 127, 0.45);
+      border-radius: 4px;
+      background: rgba(20, 27, 24, 0.86);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+    }
+
+    button,
+    .button-link {
+      display: inline-block;
+      max-width: 100%;
+      padding: 12px 20px;
+      border: 1px solid #d6bb7f;
+      border-radius: 3px;
+      background: transparent;
+      color: #ead7ad;
+      font: inherit;
+      line-height: 1.5;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button-link:visited {
+      color: #ead7ad;
+    }
+
+    button:hover,
+    .button-link:hover {
+      background: rgba(214, 187, 127, 0.15);
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #fff4dc;
+      outline-offset: 5px;
+    }
+
+    /* Return buttons sit on the left */
+    .back-link {
+      display: table;
+      margin: 0 auto 24px 0;
+      padding: 9px 16px;
+      font-size: 14px;
+    }
+
+    .note {
+      color: #eadcc0;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* Shared brand and logo */
+    .brand-frame {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 12px auto 30px;
+      padding-bottom: 22px;
+    }
+
+    .brand-frame::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 15%;
+      width: 70%;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #d6bb7f,
+        transparent
+      );
+    }
+
+    .brand-text {
+      margin: 0;
+      color: #ffe1a0;
+      font-family: "Caesar Dressing", Georgia, serif;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+      text-transform: uppercase;
+      text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(214, 187, 127, 0.22);
+    }
+
+    .brand-logo {
+      display: block;
+      flex-shrink: 0;
+      width: 76px;
+      height: auto;
+      filter: drop-shadow(
+        0 0 7px rgba(214, 187, 127, 0.25)
+      );
+    }
+
+    /* Homepage */
+    #home {
+      padding: 48px 28px;
+    }
+
+    #home .brand-frame {
+      margin-top: 0;
+    }
+
+    #home .brand-text {
+      font-size: clamp(34px, 6vw, 60px);
+      letter-spacing: 0.04em;
+    }
+
+    #home .brand-logo {
+      width: 90px;
+    }
+
+    .tagline {
+      color: #fff0cf;
+      font-size: clamp(20px, 3vw, 24px);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .invitation {
+      margin-top: 48px;
+      color: #fff8e8;
+      font-size: clamp(22px, 3.5vw, 26px);
+      line-height: 1.8;
+    }
+
+    #ask {
+      margin-top: 12px;
+      padding: 17px 26px;
+      background: #d6bb7f;
+      color: #20271f;
+      font-family: "Caesar Dressing", Georgia, serif;
+      font-size: clamp(18px, 3vw, 21px);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    #ask:hover {
+      background: #efdbad;
+    }
+
+    #ask:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    #home .note {
+      margin-top: 24px;
+      color: #fff0cf;
+      font-size: clamp(17px, 2.5vw, 19px);
+    }
+
+    #load-error {
+      margin-top: 20px;
+      color: #fff0cf;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* Portraits and philosopher names */
+    .portrait {
+      display: block;
+      width: 160px;
+      height: 190px;
+      margin: 24px auto;
+      object-fit: cover;
+      border-radius: 80px 80px 8px 8px;
+      filter: grayscale(100%);
+    }
+
+    .person-name {
+      margin: 24px 0 18px;
+      color: #f0d49b;
+      font-family:
+        "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      font-size: clamp(32px, 5vw, 40px);
+      font-weight: bold;
+      letter-spacing: 0.03em;
+      line-height: 1.4;
+    }
+
+    #history-link,
+    #history-link:visited {
+      display: inline-block;
+      max-width: 100%;
+      padding: 10px 24px;
+      border: 1px solid #d6bb7f;
+      border-radius: 3px;
+      color: #f0d49b;
+      font: inherit;
+      letter-spacing: inherit;
+      text-decoration: none;
+      transition:
+        color 0.2s ease,
+        background 0.2s ease;
+    }
+
+    #history-link:hover {
+      color: #fff4dc;
+      background: rgba(214, 187, 127, 0.15);
+    }
+
+    /* Wisdom and reflection */
+    #quote {
+      margin: 24px 0 12px;
+      font-size: clamp(24px, 5vw, 32px);
+      line-height: 1.6;
+    }
+
+    #source {
+      margin: 0 0 16px;
+      color: #eadcc0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .reflection {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(214, 187, 127, 0.4);
+    }
+
+    .reflection h3 {
+      margin: 0 0 16px;
+      color: #f0d49b;
+      font-size: clamp(24px, 4vw, 28px);
+      line-height: 1.4;
+    }
+
+    #reflection {
+      margin-top: 0;
+      font-size: 19px;
+      line-height: 1.9;
+    }
+
+    /* Biographies */
+    .biography-label {
+      margin: -10px 0 24px;
+      color: #ead7ad;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+    }
+
+    #bio-dates {
+      margin-top: 0;
+      color: #ead7ad;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .bio-content,
+    .bio-sources {
+      text-align: left;
+    }
+
+    #bio-intro {
+      font-size: 21px;
+      line-height: 1.8;
+    }
+
+    .bio-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(214, 187, 127, 0.3);
+    }
+
+    .bio-section h3 {
+      margin: 0 0 12px;
+      color: #f0d49b;
+      font-size: 23px;
+      line-height: 1.4;
+    }
+
+    .bio-section p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .bio-sources {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(214, 187, 127, 0.3);
+    }
+
+    .bio-sources h3 {
+      color: #f0d49b;
+      font-size: 19px;
+    }
+
+    .bio-sources a,
+    .bio-sources a:visited {
+      display: block;
+      margin: 12px 0;
+      color: #ead7ad;
+      line-height: 1.6;
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .bio-sources a:hover {
+      color: #fff4dc;
+    }
+
+    /* Smaller screens */
+    @media (max-width: 600px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      main {
+        padding: 24px 14px;
+      }
+
+      .panel,
+      #home {
+        padding: 30px 20px;
+      }
+
+      .brand-frame {
+        gap: 12px;
+      }
+
+      .brand-text {
+        font-size: clamp(24px, 6vw, 30px);
+      }
+
+      .brand-logo {
+        width: 56px;
+      }
+
+      #home .brand-text {
+        font-size: clamp(28px, 7vw, 40px);
+      }
+
+      #home .brand-logo {
+        width: 60px;
+      }
+
+      #history-link {
+        padding: 10px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #history-link {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body data-view="home">
+  <audio id="music" loop preload="none">
+    <source src="audio/still-wisdom.mp3" type="audio/mpeg">
+  </audio>
+
+  <main>
+    <!-- Homepage -->
+    <section id="home" class="panel">
+      <div class="brand-frame">
+        <h1 id="home-title" class="brand-text" tabindex="-1">
+          Still Wisdom
+        </h1>
+
+        <img
+          class="brand-logo"
+          src="images/still-wisdom-logo.png"
+          alt=""
+        >
+      </div>
+
+      <p class="tagline">
+        Ancient words. Everyday clarity.
+      </p>
+
+      <p class="invitation">
+        Hold your question in mind.<br>
+        Take a breath.
+      </p>
+
+      <button id="ask" type="button">
+        Ask the Ancients for Wisdom
+      </button>
+
+      <p class="note">
+        A little perspective for what’s on your mind.
+      </p>
+
+      <p id="load-error" role="alert" hidden></p>
+    </section>
+
+    <!-- Wisdom screen -->
+    <section id="reading" class="panel" hidden>
+      <a href="#home" class="button-link back-link">
+        ← Return to stillness
+      </a>
+
+      <div class="brand-frame">
+        <p class="brand-text">Still Wisdom</p>
+
+        <img
+          class="brand-logo"
+          src="images/still-wisdom-logo.png"
+          alt=""
+        >
+      </div>
+
+      <img id="portrait" class="portrait" alt="" hidden>
+
+      <h2 id="reading-heading" class="person-name" tabindex="-1">
+        <a id="history-link" href="#home">
+          <span id="name"></span>
+        </a>
+      </h2>
+
+      <blockquote id="quote"></blockquote>
+      <p id="source"></p>
+
+      <section class="reflection">
+        <h3>A reflection for today</h3>
+        <p id="reflection"></p>
+
+        <p class="note">
+          Modern commentary from Still Wisdom.
+        </p>
+      </section>
+    </section>
+
+    <!-- Biography screen -->
+    <article id="biography" class="panel" hidden>
+      <a id="bio-back" class="button-link back-link" href="#home">
+        ← Return to wisdom
+      </a>
+
+      <div class="brand-frame">
+        <p class="brand-text">Still Wisdom</p>
+
+        <img
+          class="brand-logo"
+          src="images/still-wisdom-logo.png"
+          alt=""
+        >
+      </div>
+
+      <p class="biography-label">
+        The lives behind the wisdom
+      </p>
+
+      <img id="bio-portrait" class="portrait" alt="" hidden>
+
+      <h2 id="bio-name" class="person-name" tabindex="-1"></h2>
+      <p id="bio-dates"></p>
+
+      <div class="bio-content">
+        <p id="bio-intro"></p>
+        <div id="bio-sections"></div>
+      </div>
+
+      <section class="bio-sources">
+        <h3>Sources and further reading</h3>
+        <div id="bio-links"></div>
+      </section>
+
+      <p class="note">
+        A historical overview. Ancient evidence is incomplete,
+        and some details remain debated.
+      </p>
+    </article>
+  </main>
+
+  <!-- Individual philosopher content -->
+  <script src="philosophers/marcus.js"></script>
+  <script src="philosophers/seneca.js"></script>
+
+  <script>
+    // Register philosopher files.
+    const philosophers = {};
+
+    if (typeof marcus !== "undefined") {
+      philosophers.marcus = marcus;
+    }
+
+    if (typeof seneca !== "undefined") {
+      philosophers.seneca = seneca;
+    }
+
+    // Combine their passages for random selection.
+    const wisdom = Object.entries(philosophers).flatMap(
+      function ([key, person]) {
+        return (person.quotes || []).map(function (passage) {
+          return {
+            ...passage,
+            philosopher: key
+          };
+        });
+      }
+    );
+
+    // Elements.
+    const home = document.getElementById("home");
+    const reading = document.getElementById("reading");
+    const biography = document.getElementById("biography");
+    const askButton = document.getElementById("ask");
+
+    const readingHeading = document.getElementById("reading-heading");
+    const nameText = document.getElementById("name");
+    const portrait = document.getElementById("portrait");
+    const historyLink = document.getElementById("history-link");
+
+    const bioName = document.getElementById("bio-name");
+    const bioPortrait = document.getElementById("bio-portrait");
+    const bioSections = document.getElementById("bio-sections");
+    const bioLinks = document.getElementById("bio-links");
+
+    const music = document.getElementById("music");
+    music.volume = 0.6;
+
+    let musicStarting = false;
+    let lastPassageIndex = -1;
+
+    // Start music from a visitor interaction.
+    function startMusic() {
+      if (!music.paused || musicStarting) {
+        return;
+      }
+
+      musicStarting = true;
+
+      music.play()
+        .catch(function () {
+          console.info("Background music could not start.");
+        })
+        .finally(function () {
+          musicStarting = false;
+        });
+    }
+
+    document.addEventListener("click", startMusic, {
+      once: true
+    });
+
+    // Hide portraits if their files cannot load.
+    function preparePortrait(image) {
+      image.addEventListener("load", function () {
+        image.hidden = false;
+      });
+
+      image.addEventListener("error", function () {
+        image.hidden = true;
+      });
+    }
+
+    preparePortrait(portrait);
+    preparePortrait(bioPortrait);
+
+    function setPortrait(image, person) {
+      image.hidden = true;
+      image.alt = "Portrait of " + person.name;
+      image.src = person.image;
+
+      if (image.complete && image.naturalWidth > 0) {
+        image.hidden = false;
+      }
+    }
+
+    // Display one screen and its background.
+    function showScreen(screen, background, title, heading) {
+      home.hidden = screen !== home;
+      reading.hidden = screen !== reading;
+      biography.hidden = screen !== biography;
+
+      document.body.dataset.view = background;
+
+      if (Object.hasOwn(philosophers, background)) {
+        const person = philosophers[background];
+
+        document.body.style.backgroundPosition = "center center";
+
+        document.body.style.backgroundImage = person.background
+          ? 'linear-gradient(rgba(16, 23, 21, 0.4), ' +
+            'rgba(16, 23, 21, 0.65)), url("' +
+            person.background + '")'
+          : "none";
+      } else {
+        document.body.style.backgroundImage = "";
+        document.body.style.backgroundPosition = "";
+      }
+
+      document.title = title;
+      heading.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+
+    function showHome() {
+      showScreen(
+        home,
+        "home",
+        "Still Wisdom",
+        document.getElementById("home-title")
+      );
+    }
+
+    function showWisdom(index) {
+      const passage = wisdom[index];
+      const person = philosophers[passage.philosopher];
+
+      lastPassageIndex = index;
+      nameText.textContent = person.name;
+
+      document.getElementById("quote").textContent =
+        passage.quote;
+
+      document.getElementById("source").textContent =
+        passage.source;
+
+      document.getElementById("reflection").textContent =
+        passage.reflection;
+
+      setPortrait(portrait, person);
+
+      historyLink.href = "#history/" + passage.philosopher;
+      historyLink.title = "Read the history of " + person.name;
+
+      historyLink.setAttribute(
+        "aria-label",
+        "Read the history of " + person.name
+      );
+
+      showScreen(
+        reading,
+        "wisdom",
+        person.name + " · Still Wisdom",
+        readingHeading
+      );
+    }
+
+    function showBiography(key) {
+      const person = philosophers[key];
+
+      bioName.textContent = person.name;
+
+      document.getElementById("bio-dates").textContent =
+        person.dates;
+
+      document.getElementById("bio-intro").textContent =
+        person.intro;
+
+      setPortrait(bioPortrait, person);
+      bioSections.replaceChildren();
+      bioLinks.replaceChildren();
+
+      person.sections.forEach(function (section) {
+        const container = document.createElement("section");
+        container.className = "bio-section";
+
+        const heading = document.createElement("h3");
+        heading.textContent = section.title;
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = section.text;
+
+        container.append(heading, paragraph);
+        bioSections.append(container);
+      });
+
+      person.sources.forEach(function (source) {
+        const link = document.createElement("a");
+
+        link.href = source.url;
+        link.textContent = source.label + " ↗";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        bioLinks.append(link);
+      });
+
+      let returnIndex = lastPassageIndex;
+
+      if (
+        returnIndex < 0 ||
+        !wisdom[returnIndex] ||
+        wisdom[returnIndex].philosopher !== key
+      ) {
+        returnIndex = wisdom.findIndex(function (passage) {
+          return passage.philosopher === key;
+        });
+      }
+
+      const backLink = document.getElementById("bio-back");
+
+      backLink.href = returnIndex >= 0
+        ? "#wisdom/" + returnIndex
+        : "#home";
+
+      backLink.textContent = returnIndex >= 0
+        ? "← Return to wisdom"
+        : "← Return to stillness";
+
+      showScreen(
+        biography,
+        key,
+        "The life of " + person.name + " · Still Wisdom",
+        bioName
+      );
+    }
+
+    // Navigate without interrupting the music.
+    function route() {
+      const parts = window.location.hash.slice(1).split("/");
+      const page = parts[0];
+      const value = parts[1];
+
+      if (
+        page === "history" &&
+        Object.hasOwn(philosophers, value)
+      ) {
+        showBiography(value);
+        return;
+      }
+
+      if (
+        page === "wisdom" &&
+        typeof value === "string" &&
+        /^\d+$/.test(value)
+      ) {
+        const index = Number(value);
+
+        if (
+          Number.isInteger(index) &&
+          index >= 0 &&
+          index < wisdom.length
+        ) {
+          showWisdom(index);
+          return;
+        }
+      }
+
+      showHome();
+    }
+
+    // Select a passage without repeating the previous one.
+    askButton.addEventListener("click", function () {
+      startMusic();
+
+      if (wisdom.length === 0) {
+        return;
+      }
+
+      const choices = wisdom
+        .map(function (passage, index) {
+          return index;
+        })
+        .filter(function (index) {
+          return index !== lastPassageIndex;
+        });
+
+      const available = choices.length > 0 ? choices : [0];
+
+      const randomPosition =
+        Math.floor(Math.random() * available.length);
+
+      const index = available[randomPosition];
+      const nextHash = "#wisdom/" + index;
+
+      if (window.location.hash === nextHash) {
+        showWisdom(index);
+      } else {
+        window.location.hash = nextHash;
+      }
+    });
+
+    // Report missing content files.
+    const missingFiles = [];
+
+    if (!Object.hasOwn(philosophers, "marcus")) {
+      missingFiles.push("philosophers/marcus.js");
+    }
+
+    if (!Object.hasOwn(philosophers, "seneca")) {
+      missingFiles.push("philosophers/seneca.js");
+    }
+
+    const loadError = document.getElementById("load-error");
+
+    if (missingFiles.length > 0) {
+      loadError.textContent =
+        "Could not load: " + missingFiles.join(", ") +
+        ". Check the files in your philosophers folder.";
+
+      loadError.hidden = false;
+    }
+
+    if (wisdom.length === 0) {
+      askButton.disabled = true;
+
+      if (missingFiles.length === 0) {
+        loadError.textContent =
+          "Add at least one passage to a philosopher’s quotes list.";
+
+        loadError.hidden = false;
+      }
+    }
+
+    window.addEventListener("hashchange", route);
+    route();
+  </script>
+</body>
+</html>
